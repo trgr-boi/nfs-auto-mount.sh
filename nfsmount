@@ -1,0 +1,14 @@
+#!/bin/bash
+
+SERVER_IP="SERVER_IP"
+SERVER_DIR="/path/to/nfs/dir/on/server"
+MOUNT_DIR="/path/to/where/to/mount"
+LINK_DIR="/path/to/home/for/symlink"
+
+if [ -z "$( ls -A $MOUNT_DIR )" ]; then
+  sudo mount ${SERVER_IP}:${SERVER_DIR} ${MOUNT_DIR}
+  ln -s ${MOUNT_DIR} ${LINK_DIR}
+else
+   echo "Server nfs directory already mounted!"
+fi
+

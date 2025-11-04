@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# alias umount-server='sudo umount /mnt/nfs/server-data'
+
+MOUNT_DIR="/path/to/where/to/mount"
+LINK_DIR="/path/to/home/for/symlink"
+
+if [ -z "$( ls -A $MOUNT_DIR )" ]; then
+  echo "Server nfs directory not mounted."
+else
+  sudo umount ${MOUNT_DIR}
+  rm ${LINK_DIR}
+fi
