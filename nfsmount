@@ -5,9 +5,17 @@ SERVER_DIR="/path/to/nfs/dir/on/server"
 MOUNT_DIR="/path/to/where/to/mount"
 LINK_DIR="/path/to/home/for/symlink"
 
+# Specific links
+# To link e.g. my media dir on my server to `music` or `media`
+# Enable the commented out ln make this work (also in `nfsumount`)
+# Add more by adding a new `MOUNT` and `LINK` variable and a new ln line
+MOUNT_MEDIA_DIR="/path/to/media/dir/on/server"
+LINK_MEDIA_DIR="/path/to/media/holder/host"
+
 if [ -z "$( ls -A $MOUNT_DIR )" ]; then
-  sudo mount ${SERVER_IP}:${SERVER_DIR} ${MOUNT_DIR}
-  ln -s ${MOUNT_DIR} ${LINK_DIR}
+  sudo mount $SERVER_IP:$SERVER_DIR $MOUNT_DIR
+  ln -s $MOUNT_DIR $LINK_DIR
+  # ln -s $MOUNT_MEDIA_DIR $LINK_MEDIA_DIR
 else
    echo "Server nfs directory already mounted!"
 fi

@@ -5,9 +5,16 @@
 MOUNT_DIR="/path/to/where/to/mount"
 LINK_DIR="/path/to/home/for/symlink"
 
+# Specific link
+# same as in `nfsmount`
+# Add to the rm command
+LINK_MEDIA_DIR="/path/to/media/holder/host"
+
 if [ -z "$( ls -A $MOUNT_DIR )" ]; then
   echo "Server nfs directory not mounted."
 else
   sudo umount ${MOUNT_DIR}
-  rm ${LINK_DIR}
+  rm \
+    $LINK_DIR \
+    $LINK_MEDIA_DIR
 fi
